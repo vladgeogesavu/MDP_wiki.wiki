@@ -1,0 +1,54 @@
+# --- Gradle ---
+.gradle/
+build/
+# Ignora i file di log generati da Gradle
+*.log
+
+# Eccezioni per il Gradle Wrapper (QUESTI FILE VANNO COMMITTATI)
+!**/gradle/wrapper/gradle-wrapper.jar
+!**/gradle/wrapper/gradle-wrapper.properties
+
+# --- Java ---
+*.class
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Log dei crash della JVM
+hs_err_pid*
+replay_pid*
+
+# --- IntelliJ IDEA ---
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# --- Eclipse ---
+.metadata/
+bin/
+tmp/
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.settings/
+.loadpath
+.recommenders
+.classpath
+.project
+
+# --- VS Code ---
+.vscode/
+*.code-workspace
+
+# --- File di Sistema Operativo ---
+.DS_Store
+Thumbs.db
+# --- Salvataggi di partita (stato locale, non codice) ---
+savegame.json
