@@ -58,10 +58,15 @@ Due soli comandi sono sufficienti per compilare ed eseguire il progetto:
 
 ## Indice della Wiki
 
+- [Requisiti e traccia](Requisiti-e-traccia)
 - [Funzionalità implementate](Funzionalita-implementate)
 - [Architettura e responsabilità](Architettura-e-responsabilita)
 - [Classi e interfacce](Classi-e-interfacce)
+- [Interfaccia grafica](Interfaccia-grafica)
 - [Dati e persistenza](Dati-e-persistenza)
-- [Estendibilità](Estendibilita)
 - [Principi SOLID](Principi-SOLID)
-- [Dichiarazione sull'uso di strumenti di AI](Dichiarazione-uso-AI)
+- [Estendibilità](Estendibilita)
+- [Problemi e soluzioni](Problemi-e-soluzioni)
+- [Miglioramenti futuri](Miglioramenti-futuri)
+- [Strumenti e metodologie](Strumenti-e-metodologie)
+- [Dichiarazione sull'uso di strumenti di AI](Uso-AI)
