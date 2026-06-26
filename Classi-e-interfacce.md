@@ -12,10 +12,10 @@ lasciando alle implementazioni il *come*.
 | Interfaccia | Responsabilità |
 |---|---|
 | `IDamageable` | Qualcosa che ha punti vita e può subire danno: espone HP correnti, se è morto, e `takeDamage`. È il contratto minimo per essere bersaglio di un attacco. |
-| `IMove` | Una mossa utilizzabile in combattimento: ha un nome, sa eseguire il proprio attacco su un `IDamageable` date le statistiche di chi la lancia, e può portare con sé degli effetti. Estende `Targetable`. |
+| `IMove` | Una mossa utilizzabile in combattimento: ha un nome, sa eseguire il proprio attacco su un `IDamageable` date le statistiche di chi la lancia, e può portare con sé degli effetti. Estende `ITargetable`. |
 | `IEffect` | Un effetto applicabile a un personaggio (da una mossa o da un oggetto). Sa come incorporarsi nel bersaglio (`applyTo`) e descriversi (`describe`). |
 | `IEnemyAi` | Una strategia di scelta dell'azione per i personaggi controllati dal computer: dato l'attore e gli avversari vivi, restituisce l'azione da eseguire. |
-| `Targetable` | Qualcosa che, in combattimento, ha una regola di bersaglio (alleati o avversari). Implementata sia dalle mosse sia dagli oggetti, così l'`Encounter` ne calcola i bersagli validi in modo uniforme. |
+| `ITargetable` | Qualcosa che, in combattimento, ha una regola di bersaglio (alleati o avversari). Implementata sia dalle mosse sia dagli oggetti, così l'`Encounter` ne calcola i bersagli validi in modo uniforme. |
 
 ## Dominio – combattimento e personaggi (`model`)
 
@@ -71,7 +71,7 @@ le sottoclassi scelgono solo su quale statistica scala il danno.
 
 | Classe | Responsabilità |
 |---|---|
-| `Item` | Oggetto consumabile: applica i propri effetti a un bersaglio quando usato, riusando il meccanismo degli `IEffect`. Implementa `Targetable`. |
+| `Item` | Oggetto consumabile: applica i propri effetti a un bersaglio quando usato, riusando il meccanismo degli `IEffect`. Implementa `ITargetable`. |
 | `Inventory` | Inventario del party: tiene gli oggetti con la rispettiva quantità, permette di aggiungerli, consumarli e contarli. |
 
 ## Intelligenza artificiale (`ai`)
@@ -115,6 +115,8 @@ Descritta in dettaglio nella pagina [Architettura e responsabilità](Architettur
 | `ShopView` | Schermata del negozio: mostra il catalogo e aggiorna l'inventario del party. |
 | `EndGameView` | Schermata di fine livello mostrata al raggiungimento dell'uscita. |
 
-## Radice
+## Package radice (`it.unicam.cs.mpgc.rpg126332`)
 
+| Classe | Responsabilità |
+|---|---|
 | `Launcher` | Punto di ingresso dell'applicazione che avvia `GameApplication`. |

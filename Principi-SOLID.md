@@ -57,7 +57,7 @@ che non usa.
 - **`IDamageable`** espone solo ciò che serve per essere bersaglio di danno (HP, morte, subire
   danno). Una mossa può colpire qualsiasi `IDamageable` senza dipendere dall'intera classe
   `CombatCharacter`.
-- **`Targetable`** isola la sola regola di bersaglio (alleati/avversari) ed è implementata sia dalle
+- **`ITargetable`** isola la sola regola di bersaglio (alleati/avversari) ed è implementata sia dalle
   mosse sia dagli oggetti: `Encounter` calcola i bersagli validi in modo uniforme senza conoscere il
   tipo concreto.
 - **`GameRepository`** espone solo `save` e `load`: il minimo necessario alla persistenza.

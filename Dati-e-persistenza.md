@@ -77,6 +77,13 @@ tiene questa logica **fuori sia dal model sia dal repository**:
   lo stato salvato — ripristina i membri del party (abbinandoli per nome), reimposta la posizione e
   rimuove dal livello gli incontri già affrontati (caricamento).
 
+Da qui una conseguenza importante: il **tipo** del personaggio (con le sue mosse e la crescita per
+livello) **non viene salvato**. Quei dati appartengono alla parte statica e vengono ricostruiti
+dalla factory all'avvio; il nome del personaggio fa da **chiave di riassociazione** tra il
+personaggio ricostruito e lo stato dinamico salvato. Per questo nel JSON non compare alcun
+"tipo": ripristinare livello, esperienza, HP e statistiche è sufficiente, perché mosse e crescita
+sono già quelle del personaggio creato dalla factory.
+
 ## Flusso di salvataggio e caricamento
 
 **Salvataggio** (durante l'esplorazione, tasto **K**):
