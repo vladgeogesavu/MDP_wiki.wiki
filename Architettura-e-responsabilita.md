@@ -1,7 +1,7 @@
 # Architettura e responsabilità
 
 Questa pagina descrive come è organizzato il progetto: la suddivisione in package, la
-separazione delle responsabilità tra i diversi livelli e il flusso di controllo dell'applicazione.
+separazione delle responsabilità tra i diversi layer e il flusso di controllo dell'applicazione.
 Il dettaglio classe per classe è nella pagina [Classi e interfacce](Classi-e-interfacce).
 
 ## Principio guida: dominio indipendente dall'interfaccia
