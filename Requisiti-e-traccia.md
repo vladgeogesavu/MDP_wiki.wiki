@@ -1,19 +1,13 @@
 # Requisiti e traccia
 
-Questa pagina riassume la traccia del progetto e i requisiti richiesti, e indica dove ciascun
-requisito è soddisfatto e documentato.
-
 La traccia richiede un applicativo Java che implementi un gioco di ruolo a scelta dello studente,
 con interfaccia grafica e persistenza dei dati, e progettato per garantire future estensioni
 (uso su più dispositivi, integrazione di nuove funzionalità). Non è richiesto che tutte le
 funzionalità siano presenti nella prima release, ma che sia chiaro come integrarle in futuro.
 
-Le tabelle seguenti indicano dove ciascun
-requisito è soddisfatto e dove ogni criterio di valutazione è affrontato nella Wiki.
+## Requisiti tecnici e relativa implementazione
 
-## Requisiti tecnici e dove sono soddisfatti
-
-| Requisito | Come è soddisfatto |
+| Requisito | Implementazione |
 |---|---|
 | Package `it.unicam.cs.mpgc.rpg<matricola>` | Tutte le classi sono in `it.unicam.cs.mpgc.rpg126332`. |
 | Build ed esecuzione con Gradle | `build.gradle.kts` con plugin `application` e JavaFX; `./gradlew build` e `./gradlew run`. |
@@ -25,8 +19,7 @@ requisito è soddisfatto e dove ogni criterio di valutazione è affrontato nella
 | Wiki di documentazione | Questa Wiki. |
 | Dichiarazione dettagliata uso di AI | Pagina [Dichiarazione uso AI](Uso-AI). |
 
-## Criteri di valutazione e dove sono affrontati
-
+## Criteri di valutazione e relativa analisi
 La consegna indica i criteri di valutazione del progetto. La Wiki li affronta nelle pagine indicate:
 
 | Criterio di valutazione | Pagina di riferimento |
