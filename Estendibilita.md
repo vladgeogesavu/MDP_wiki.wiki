@@ -117,10 +117,10 @@ statico e dinamico nella [persistenza](Dati-e-persistenza), e come spostarlo in 
 
 ## Altri punti di estensione
 
-- **Più livelli**: oggi esiste un solo livello demo costruito da `DemoLevelFactory`. La struttura
-  (`Level`, `GameMap`, `PlacedEncounter`) supporta più livelli; servirebbe una sorgente di livelli
-  (altre factory o il caricamento di mappe da file) e la gestione del passaggio da un livello al
+- **Più livelli**: al momento esiste un solo livello demo costruito da `DemoLevelFactory`. La struttura
+  (`Level`, `GameMap`, `PlacedEncounter`) supporta più livelli; in tal caso servirebbe una sorgente di
+  livelli (altre factory o il caricamento di mappe da file) e la gestione del passaggio da un livello al
   successivo.
-- **Nuovi tipi di oggetto**: `Item` riusa il meccanismo degli `IEffect`, quindi nuovi oggetti
-  (es. una bomba che infligge danno, un antidoto) si ottengono combinando effetti esistenti o
-  nuovi, senza modificare l'inventario o il combattimento.
+- **Nuovi tipi di oggetto**: `Item` riutilizza il meccanismo degli `IEffect`, quindi si potrebbero ottenere
+  nuovi oggetti (es. una bomba che infligge danno, un antidoto) combinando effetti esistenti o nuovi, 
+  senza modificare l'inventario o il combattimento.
