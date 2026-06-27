@@ -43,7 +43,7 @@ danno su statistiche diverse:
 | Fisica (`PhysicalMove`) | Forza | Slash, Bite |
 | Magica (`MagicMove`) | Intelligenza | Fireball, Spark |
 | A distanza (`RangedMove`) | Velocità | Arrow Shot |
-| Solo effetto (`EffectOnlyMove`) | — (nessun danno) | Iron Skin |
+| Solo effetto (`EffectOnlyMove`) | (nessun danno) | Iron Skin |
 
 Le mosse possono inoltre applicare **effetti di stato** (`IEffect`):
 
