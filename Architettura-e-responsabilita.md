@@ -37,14 +37,13 @@ La direzione delle dipendenze va **dall'esterno verso il dominio**: `ui`, `persi
 e `ai` dipendono dal `model` e dalle `interfaces`, mai il contrario. Il `model` non dipende da
 nessuno degli altri package applicativi.
 
-## Il livello model
+## Il layer model
 
-Il `model` contiene tutta la logica indipendente dalla presentazione. Alcuni punti chiave del
-disegno:
+Il `model` contiene tutta la logica di dominio. Di seguito alcuni punti chiave del design:
 
 - **`Encounter` come orchestratore del combattimento**: è la classe che coordina un incontro.
   Sa quali sono i bersagli validi di un'azione, valida le azioni richieste, le applica, fa
-  avanzare i turni e assegna le ricompense. È il principale punto di accesso del livello `ui` alla
+  avanzare i turni e assegna le ricompense. È il principale punto di accesso del layer `ui` alla
   logica di combattimento: il controller non manipola direttamente i personaggi, ma chiede
   all'`Encounter` di eseguire azioni e ne riceve un esito (`CombatLogEntry`).
 - **`TurnQueue` separata dalla nozione di squadra**: la coda dei turni sa solo *chi agisce ora*,
@@ -59,7 +58,7 @@ disegno:
   (`applyTo`), invece di lasciare al chiamante il compito di distinguere tra effetto istantaneo
   ed effetto di stato. La logica di applicazione vive nell'effetto, non in chi lo applica.
 
-## Il livello ui (Model–View–Controller)
+## Il layer ui (Model–View–Controller)
 
 L'interfaccia grafica segue il pattern **MVC con View passiva**, con la separazione tra **viste** (rendering e
 input) e **controller** (coordinamento col model):
@@ -69,7 +68,7 @@ input) e **controller** (coordinamento col model):
   dell'utente. La schermata di combattimento è definita in modo dichiarativo con un file
   **FXML** (`combat-view.fxml`).
 - **Controller**: `OverworldController` (game loop dell'esplorazione e input da tastiera),
-  `CombatController` (interazione di combattimento), e `GameController` come regista d'insieme.
+  `CombatController` (interazione di combattimento) e `GameController` come regista d'insieme.
 
 Le **View sono passive**: non osservano il model, ma vengono aggiornate dai Controller, che dopo
 ogni modifica al model invocano esplicitamente il refresh della vista (es. `CombatController`
@@ -90,10 +89,10 @@ controller dell'esplorazione resta disaccoppiato dal resto dell'interfaccia.
 
 ## Composition root: GameApplication
 
-`GameApplication` (la classe `Application` di JavaFX) è il **composition root**: il punto unico in
+`GameApplication` (la classe `Application` di JavaFX) è il **composition root**: l'unico punto in
 cui le scelte concrete del gioco vengono assemblate. Qui vengono creati:
 
-- il repository di persistenza concreto (`JsonGameRepository` su file `savegame.json`);
+- il repository concreto (`JsonGameRepository` su file `savegame.json`);
 - il livello di gioco tramite la `DemoLevelFactory`, con l'eventuale stato salvato sovrapposto;
 - il catalogo del negozio e la strategia di IA dei nemici;
 - il `GameController`, a cui vengono iniettate tutte queste dipendenze.
@@ -112,7 +111,7 @@ Il dettaglio dei benefici è ripreso nelle pagine [Principi SOLID](Principi-SOLI
    l'arrivo su incontri, mercante o uscita.
 4. **Combattimento**: al verificarsi di un incontro, il `GameController` crea un `Encounter` e
    mostra la schermata di combattimento gestita dal `CombatController`, che dialoga col model.
-5. **Ricompensa e ritorno**: a vittoria avvenuta vengono assegnate XP/level-up, l'incontro viene
+5. **Ricompensa**: a vittoria avvenuta vengono assegnate XP/level-up, l'incontro viene
    rimosso dal livello e si torna all'esplorazione.
 6. **Salvataggio**: su richiesta dell'utente, lo stato dinamico viene serializzato su file (vedi
    [Dati e persistenza](Dati-e-persistenza)).
