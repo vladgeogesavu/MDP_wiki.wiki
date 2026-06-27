@@ -98,7 +98,7 @@ Descritta in dettaglio nella pagina [Dati e persistenza](Dati-e-persistenza).
 
 ## Interfaccia grafica (`ui`)
 
-Descritta in dettaglio nella pagina [Architettura e responsabilità](Architettura-e-responsabilita).
+Descritta in dettaglio nella pagina [Interfaccia grafica](Interfaccia-grafica).
 
 | Classe | Responsabilità |
 |---|---|
