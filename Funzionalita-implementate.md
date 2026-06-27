@@ -53,7 +53,7 @@ Le mosse possono inoltre applicare **effetti di stato** (`IEffect`):
 
 ## Inventario e oggetti
 
-Il party possiede un **inventario** condiviso (`Inventory`) che tiene gli oggetti consumabili
+Il party possiede un **inventario** condiviso (`Inventory`) che contiene gli oggetti consumabili
 (`Item`) con la relativa quantità. Un oggetto, una volta usato in combattimento, applica i propri
 effetti a un bersaglio e viene consumato (la quantità diminuisce). Gli oggetti riutilizzano lo
 stesso meccanismo degli effetti delle mosse (es. una pozione contiene un `HealEffect`).
@@ -68,11 +68,10 @@ Nella release attuale il mercante consegna gli oggetti senza un sistema di valut
 è però predisposta per introdurre prezzi e un saldo del party con modifiche localizzate, come
 descritto nella pagina [Estendibilità](Estendibilita).
 
-
 ## Progressione dei personaggi
 
-Sconfiggendo un incontro il party riceve **punti esperienza** (`xpReward`). L'esperienza è
-distribuita ai membri del party; al raggiungimento della soglia necessaria un personaggio
+Superando un incontro il party riceve **punti esperienza** (`xpReward`). L'esperienza viene
+distribuita ai membri del party; al raggiungimento della soglia necessaria, un personaggio
 **sale di livello** (`PlayableCharacter`), aumentando le proprie statistiche secondo una
 crescita predefinita e recuperando punti vita. Gli eventuali passaggi di livello vengono
 segnalati al termine del combattimento.
@@ -87,8 +86,7 @@ nella pagina [Dati e persistenza](Dati-e-persistenza).
 
 ## Fine del livello
 
-Raggiungendo la casella di uscita si conclude il livello e viene mostrata una schermata di
-fine partita (`EndGameView`).
+Quando il party raggiunge la casella di uscita, a condizione che tutti gli incontri siano stati superati, il livello si conclude e viene mostrata una schermata di fine partita (`EndGameView`).
 
 ## Interfaccia grafica
 
