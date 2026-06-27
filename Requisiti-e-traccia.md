@@ -27,6 +27,5 @@ funzionalità siano presenti nella prima release, ma che sia chiaro come integra
 | Principi SOLID rispettati | [Principi SOLID](Principi-SOLID) |
 | Estendibilità del progetto | [Estendibilità](Estendibilita) |
 | Pulizia e stile del codice | Codice sorgente; scelte descritte in [Architettura e responsabilità](Architettura-e-responsabilita) |
-| Efficienza | [Architettura e responsabilità](Architettura-e-responsabilita) (es. statistiche calcolate, niente stato ridondante) |
+| Efficienza | [Architettura e responsabilità](Architettura-e-responsabilita) (es. statistiche calcolate) |
 | Uso di strumenti e metodologie (incl. Git+GitHub) | [Strumenti e metodologie](Strumenti-e-metodologie) |
-| Relazione (sotto forma di Wiki) | L'intera Wiki |
