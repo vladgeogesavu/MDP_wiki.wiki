@@ -7,7 +7,7 @@ del giocatore, indicando per ognuna le componenti del progetto coinvolte.
 
 Il party si muove su un **livello a griglia** (`Level`, `GameMap`) composto da caselle
 calpestabili (`FLOOR`) e muri (`WALL`). Il movimento avviene in tempo reale tramite tastiera:
-ad ogni passo il gioco verifica che la casella di destinazione sia calpestabile prima di
+ad ogni passo, il gioco verifica che la casella di destinazione sia calpestabile prima di
 spostare il party. Sulla mappa sono posizionati:
 
 - gli **incontri** (`PlacedEncounter`), associati a una posizione;
@@ -23,13 +23,13 @@ Il cuore del gioco è il combattimento a turni, gestito dalla classe `Encounter`
 
 - **Ordine dei turni**: determinato dalla statistica di *velocità* dei combattenti e ricalcolato
   a ogni round, così che buff e debuff di velocità abbiano effetto immediato (`TurnQueue`).
-- **Azioni del giocatore**: a ogni turno il personaggio attivo può usare una **mossa** oppure
+- **Azioni del giocatore**: ad ogni turno il personaggio attivo può usare una **mossa** oppure
   un **oggetto** dell'inventario su un bersaglio valido (nemico o alleato, a seconda dell'azione).
 - **Nemici controllati dall'IA**: i nemici scelgono automaticamente la loro azione tramite una
   strategia di intelligenza artificiale (`IEnemyAi` / `SimpleEnemyAi`), che attualmente prende di
   mira l'avversario con meno punti vita.
-- **Fine del combattimento**: l'incontro termina quando tutti i nemici sono sconfitti (vittoria)
-  o quando l'intero party è sconfitto (sconfitta).
+- **Fine del combattimento**: l'incontro termina quando tutti i nemici sono stati sconfitti (vittoria)
+  oppure quando l'intero party viene messo fuori combattimento (sconfitta).
 - **Log di combattimento**: ogni azione produce una voce di log leggibile (`CombatLogEntry`) con
   attaccante, mossa, bersaglio, danni inflitti ed effetti applicati.
 
