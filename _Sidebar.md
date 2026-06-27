@@ -12,4 +12,4 @@
 - [Problemi e soluzioni](Problemi-e-soluzioni)
 - [Miglioramenti futuri](Miglioramenti-futuri)
 - [Strumenti e metodologie](Strumenti-e-metodologie)
-- [Uso dell'AI](Uso-AI)
+- [Uso AI](Uso-AI)
