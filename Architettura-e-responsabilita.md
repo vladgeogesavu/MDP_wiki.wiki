@@ -18,7 +18,7 @@ persistenza, isolata dietro un'interfaccia.
 
 ## Organizzazione in package
 
-Tutte le classi appartengono al package radice `it.unicam.cs.mpgc.rpg126332`, suddiviso in:
+Tutte le classi appartengono al package radice `it.unicam.cs.mpgc.rpg126332`, suddiviso come segue.
 
 | Package | Responsabilità |
 |---|---|
