@@ -68,9 +68,9 @@ usa un file JSON. Per una versione mobile o web basterebbe fornire un'altra impl
 
 Il livello `model` non dipende da JavaFX: contiene solo regole di gioco in puro Java. Tutta la
 parte grafica è confinata nel package `ui`. Portare il gioco su una tecnologia diversa (un'app
-mobile, una web app) significa **riscrivere il solo package `ui`** contro lo stesso model, senza
-toccare la logica di combattimento, di mondo o di persistenza. È la ragione principale della
-separazione netta descritta in [Architettura e responsabilità](Architettura-e-responsabilita).
+mobile, una web app) significa **riscrivere il solo package `ui`**, senza toccare la logica di combattimento, 
+il mondo o la persistenza. È la ragione principale della separazione netta descritta in [Architettura e 
+responsabilità](Architettura-e-responsabilita).
 
 ## Caso guida: introdurre un sistema di valuta nel negozio
 
