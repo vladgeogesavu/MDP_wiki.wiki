@@ -1,12 +1,11 @@
 # Problemi e soluzioni
 
-Questa pagina raccoglie alcuni problemi di progettazione non banali incontrati durante lo sviluppo e
-le soluzioni adottate, con le motivazioni. L'obiettivo è rendere esplicite le scelte che non sono
-ovvie dalla sola lettura del codice.
+Questa pagina presenta alcuni problemi di progettazione emersi durante lo sviluppo e illustra
+le soluzioni adottate, con le rispettive motivazioni.
 
 ## Statistiche modificate da buff/debuff senza stati incoerenti
 
-**Problema.** In combattimento le statistiche di un personaggio possono essere alterate da effetti
+**Problema.** Durante il combattimento, le statistiche di un personaggio possono essere alterate da effetti
 temporanei (buff/debuff). Mantenere un secondo insieme di statistiche "correnti", aggiornato a ogni
 applicazione e scadenza di effetto, è fragile: è facile dimenticare di risincronizzarlo e ritrovarsi
 con valori incoerenti (ad esempio un buff che resta applicato dopo essere scaduto).
@@ -14,8 +13,7 @@ con valori incoerenti (ad esempio un buff che resta applicato dopo essere scadut
 **Soluzione.** Le statistiche effettive non vengono memorizzate ma **calcolate al volo**: `CombatStats`
 è una vista che, ad ogni lettura, somma alle statistiche base i contributi degli effetti attivi.
 Non esiste uno stato da tenere sincronizzato, quindi non può diventare incoerente: quando un effetto
-scade ed esce dalla lista, il suo contributo sparisce automaticamente. Lo stesso vale per il
-passaggio di livello, che modifica le statistiche base e si riflette subito.
+scade ed esce dalla lista, il suo contributo sparisce automaticamente.
 
 ## Applicare effetti di tipo diverso in modo uniforme
 
@@ -23,7 +21,7 @@ passaggio di livello, che modifica le statistiche base e si riflette subito.
 istantanea, un veleno agisce per più turni, un buff modifica una statistica finché è attivo. Chi
 applica l'effetto non dovrebbe dover distinguere tra questi casi con una catena di controlli di tipo.
 
-**Soluzione.** Si usa il **doppio dispatch**: ogni effetto sa come incorporarsi nel bersaglio
+**Soluzione.** Si usa il **double dispatch**: ogni effetto sa come incorporarsi nel bersaglio
 (`IEffect.applyTo`). Un effetto istantaneo agisce subito, un effetto a durata si registra tra quelli
 attivi. Chi applica l'effetto chiama semplicemente `applyTo`, senza conoscere la natura concreta
 dell'effetto. Aggiungere un nuovo tipo di effetto non richiede di modificare chi lo applica.
@@ -35,15 +33,15 @@ buff/debuff di velocità applicato durante lo scontro non avrebbe effetto sull'o
 fatto inutile.
 
 **Soluzione.** `TurnQueue` **ricalcola l'ordine ad ogni round**, ordinando per velocità i soli
-combattenti vivi. Così le variazioni di velocità (e le morti) si riflettono dal round successivo. La
+combattenti vivi. Così le variazioni di velocità (e le morti) si riflettono nel round successivo. La
 coda, inoltre, non conosce il concetto di squadra: si limita a dire chi agisce ora, lasciando la
 condizione di fine combattimento a `Encounter`.
 
 ## Cosa salvare nella persistenza
 
 **Problema.** Salvare l'intero stato di gioco significherebbe serializzare anche oggetti con
-comportamento (mosse, effetti) e l'intera struttura statica del livello — complesso, fragile e
-inutilmente pesante.
+comportamento (mosse, effetti) e l'intera struttura statica del livello. Risulterebbe complesso, 
+fragile e inutilmente pesante.
 
 **Soluzione.** Si salva **solo lo stato dinamico** (statistiche/HP/livello dei membri, posizione,
 incontri rimanenti) in un record immutabile (`GameState`); la parte statica viene ricostruita dalla
