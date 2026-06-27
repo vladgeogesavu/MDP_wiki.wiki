@@ -22,7 +22,7 @@ controllo, fare riferimento a [Architettura e responsabilità](Architettura-e-re
 | `TurnQueue` | Ordina i combattenti per velocità e scandisce i turni round per round, ricalcolando l'ordine ad ogni round. Dice solo *chi agisce ora*, senza conoscere il concetto di squadra. |
 | `CombatCharacter` | Personaggio in combattimento: nome, HP correnti, statistiche base, mosse ed effetti di stato attivi. Gestisce danno, cura, applicazione e scadenza degli effetti. Implementa `IDamageable`. |
 | `PlayableCharacter` | Personaggio giocabile: aggiunge a `CombatCharacter` il livello, l'esperienza, la crescita per livello e la logica di passaggio di livello. Sa ripristinarsi da uno stato salvato. |
-| `EnemyCharacter` | Personaggio nemico: ha una posizione sulla mappa e dichiara di essere controllato dall'IA. |
+| `EnemyCharacter` | Personaggio nemico: specializza `CombatCharacter` dichiarando di essere controllato dall'IA. |
 | `Party` | Il gruppo di personaggi giocabili: ne espone i membri, l'inventario condiviso e la posizione corrente; distribuisce l'esperienza e segnala se è stato interamente sconfitto. |
 | `Stats` | Insieme immutabile delle statistiche base di un personaggio (HP massimi, forza, difesa, intelligenza, velocità). |
 | `CombatStats` | Vista calcolata delle statistiche effettive in combattimento: somma alle statistiche base i contributi degli effetti di stato attivi. Non ha stato proprio, è ricreata ad ogni lettura. |
@@ -82,7 +82,7 @@ le sottoclassi scelgono solo su quale statistica scala il danno.
 | Classe | Responsabilità |
 |---|---|
 | `PlayableTemplate` | Enumerazione di archetipi di personaggio giocabile (statistiche, crescita, mosse); crea istanze di `PlayableCharacter`. |
-| `EnemyTemplate` | Enumerazione di archetipi di nemico; crea istanze di `EnemyCharacter` a una data posizione. |
+| `EnemyTemplate` | Enumerazione di archetipi di nemico; crea istanze di `EnemyCharacter`. |
 | `DemoLevelFactory` | Costruisce il livello demo completo: mappa, party, incontri posizionati, mercante e uscita. |
 
 ## Persistenza (`persistence`)

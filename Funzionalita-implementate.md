@@ -29,7 +29,10 @@ Il cuore del gioco è il combattimento a turni, gestito dalla classe `Encounter`
   strategia di intelligenza artificiale (`IEnemyAi` / `SimpleEnemyAi`), che attualmente prende di
   mira l'avversario con meno punti vita.
 - **Fine del combattimento**: l'incontro termina quando tutti i nemici sono stati sconfitti (vittoria)
-  oppure quando l'intero party viene messo fuori combattimento (sconfitta).
+  oppure quando l'intero party viene messo fuori combattimento (sconfitta). In caso di vittoria
+  l'incontro viene rimosso dal livello e il party riceve le ricompense; in caso di sconfitta il
+  party torna alla mappa con i punti vita ripristinati e l'incontro resta disponibile, così può
+  essere riaffrontato da capo.
 - **Log di combattimento**: ogni azione produce una voce di log leggibile (`CombatLogEntry`) con
   attaccante, mossa, bersaglio, danni inflitti ed effetti applicati.
 

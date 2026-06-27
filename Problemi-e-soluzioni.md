@@ -64,5 +64,11 @@ aggiungere una callback e un metodo nel regista, senza toccare i controller esis
 - **Abbinamento dei membri per nome in caricamento.** In fase di caricamento i membri del party
   salvati vengono riassociati a quelli ricostruiti dalla factory **per nome**. È una soluzione
   semplice e sufficiente per il gioco attuale, ma due personaggi con lo stesso nome non sarebbero
-  distinguibili; un'evoluzione naturale è usare un identificatore univoco (vedi
-  [Miglioramenti futuri](Miglioramenti-futuri)).
+  distinguibili; un'evoluzione naturale è usare un identificatore univoco.
+- **`EnemyCharacter` come specializzazione sottile.** La posizione su mappa di un incontro è gestita
+  dal `PlacedEncounter`, non dal singolo nemico, quindi `EnemyCharacter` si distingue da
+  `CombatCharacter` solo per il fatto di essere controllato dall'IA (`isAiControlled()`). È mantenuto
+  come tipo semantico esplicito, usato nelle firme (`List<EnemyCharacter>` in `Encounter` e
+  `PlacedEncounter`); con un'astrazione del controllo degli attori (un'interfaccia `ActionSource`
+  per attore) la distinzione IA/umano uscirebbe dalla classe, rendendola un candidato
+  all'accorpamento in `CombatCharacter`.
