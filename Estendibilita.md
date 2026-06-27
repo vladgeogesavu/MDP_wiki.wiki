@@ -90,8 +90,8 @@ Nella release attuale il mercante consegna gli oggetti gratuitamente. I passi sa
 
 Nessuna di queste modifiche tocca il combattimento, gli effetti o la persistenza del resto del
 dominio: la valuta entrerebbe come un concetto aggiuntivo e isolato. Le ricompense degli
-incontri, inoltre, passano già da un unico punto (`Encounter.grantRewards`), che sarebbe il punto
-più adatto dove aggiungere l'assegnazione di valuta.
+incontri vengono già gestite attraverso un unico punto (`Encounter.grantRewards`), che rappresenta anche
+il luogo ideale in cui integrare l'assegnazione di valuta.
 
 ## Mosse acquisibili e confine della persistenza
 
