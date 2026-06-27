@@ -1,7 +1,6 @@
 # Estendibilità
 
-Questa pagina raccoglie i principali **punti di estensione** del progetto, indicando per ognuno
-cosa si toccherebbe e perché il resto del codice resta intatto.
+Questa pagina raccoglie i principali **punti di estensione** del progetto.
 
 ## Aggiungere un nuovo tipo di mossa
 
