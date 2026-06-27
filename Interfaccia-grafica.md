@@ -53,7 +53,7 @@ con il model). Le viste sono passive: vengono aggiornate dai controller dopo ogn
 - **`ShopView`** mostra il catalogo del mercante con un bottone per ciascun oggetto e aggiorna a
   schermo lo stato dell'inventario del party.
 - **`EndGameView`** mostra l'esito al raggiungimento dell'uscita (livello completato oppure presenza
-  di nemici ancora da affrontare).
+  di nemici non ancora sconfitti).
 
 ## Gestione degli eventi
 
