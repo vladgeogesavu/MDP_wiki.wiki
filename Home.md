@@ -67,6 +67,5 @@ Due soli comandi sono sufficienti per compilare ed eseguire il progetto:
 - [Principi SOLID](Principi-SOLID)
 - [Estendibilità](Estendibilita)
 - [Problemi e soluzioni](Problemi-e-soluzioni)
-- [Miglioramenti futuri](Miglioramenti-futuri)
 - [Strumenti e metodologie](Strumenti-e-metodologie)
 - [Dichiarazione sull'uso di strumenti di AI](Uso-AI)
