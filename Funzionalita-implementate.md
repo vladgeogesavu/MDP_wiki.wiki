@@ -86,7 +86,8 @@ nella pagina [Dati e persistenza](Dati-e-persistenza).
 
 ## Fine del livello
 
-Quando il party raggiunge la casella di uscita, a condizione che tutti gli incontri siano stati superati, il livello si conclude e viene mostrata una schermata di fine partita (`EndGameView`).
+Quando il party raggiunge la casella di uscita, a condizione che tutti gli incontri siano stati superati, 
+il livello si conclude e viene mostrata una schermata di fine partita (`EndGameView`).
 
 ## Interfaccia grafica
 
