@@ -38,7 +38,7 @@ Il dettaglio di questi scenari è nella pagina [Estendibilità](Estendibilita).
 
 ## L — Liskov Substitution Principle
 
-Le sottoclassi sono utilizzabili ovunque sia atteso il tipo base, senza sorprese.
+Le sottoclassi sono utilizzabili ovunque sia atteso il tipo base.
 
 - `PhysicalMove`, `MagicMove`, `RangedMove`, `EffectOnlyMove` sono usate uniformemente come `IMove`
   da `Encounter`: ognuna rispetta il contratto (`executeAttack`, `getEffects`) e si differenzia solo
