@@ -98,12 +98,10 @@ il luogo ideale in cui integrare l'assegnazione di valuta.
 Attualmente le mosse di un personaggio sono **statiche**: ogni personaggio nasce con le mosse del proprio
 template, che non cambiano mai. È per questo che non vengono salvate — in caricamento il personaggio
 viene ricostruito dal template (mosse incluse) e su di esso si sovrappone solo lo stato dinamico
-(livello, esperienza, HP, statistiche). Le mosse "tornano da sole".
+(livello, esperienza, HP, statistiche).
 
 Se si introducesse la possibilità di **acquisire nuove mosse** durante il gioco (imparandole salendo
-di livello, o comprandole), il set di mosse diventerebbe **stato dinamico**: due personaggi dello
-stesso template potrebbero averne di diversi, e la ricostruzione dal solo template non basterebbe
-più. Bisognerebbe quindi salvarlo.
+di livello o comprandole), il set di mosse diventerebbe **stato dinamico**.
 
 La soluzione coerente con l'impostazione attuale è **non serializzare gli oggetti-mossa** (che sono
 comportamento, non dati), ma serializzare i loro **identificatori** e ricostruire le istanze in
@@ -112,11 +110,10 @@ caricamento da un **registro/catalogo di mosse** indicizzato per id:
 - nel salvataggio, ogni membro porterebbe una lista di id di mossa (es. `["SLASH", "FIREBALL"]`);
 - in caricamento, un registro tradurrebbe ciascun id nella corrispondente istanza `IMove`.
 
-È lo stesso principio già usato per il livello (si salva *quali* incontri restano, non *come*
-funzionano): si salva il "cosa", si ricostruisce il "come" da una sorgente nota. L'unica aggiunta
-sarebbe il registro delle mosse, che oggi non esiste perché le mosse sono create direttamente nei
-template. Questo mostra dove passa il confine tra stato statico e dinamico nella
-[persistenza](Dati-e-persistenza), e come spostarlo in modo controllato.
+È lo stesso principio già usato per il livello: si salva il "cosa", si ricostruisce il "come" 
+da una sorgente nota. L'unica aggiunta sarebbe il registro delle mosse che attualmente non esiste, 
+perché le mosse sono create direttamente nei template. Questo mostra dove passa il confine tra stato 
+statico e dinamico nella [persistenza](Dati-e-persistenza), e come spostarlo in modo controllato.
 
 ## Altri punti di estensione
 
