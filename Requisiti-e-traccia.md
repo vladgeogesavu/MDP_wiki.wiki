@@ -18,8 +18,7 @@ funzionalità siano presenti nella prima release, ma che sia chiaro come integra
 | README | Presente nel repository del codice. |
 | Dichiarazione dettagliata uso di AI | vedi [Dichiarazione uso AI](Uso-AI). |
 
-## Criteri di valutazione e relativa analisi
-La consegna indica i criteri di valutazione del progetto. La Wiki li affronta nelle pagine indicate:
+## Criteri di valutazione e relativi riferimenti
 
 | Criterio di valutazione | Pagina di riferimento |
 |---|---|
