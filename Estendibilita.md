@@ -95,8 +95,8 @@ il luogo ideale in cui integrare l'assegnazione di valuta.
 
 ## Mosse acquisibili e confine della persistenza
 
-Oggi le mosse di un personaggio sono **statiche**: ogni personaggio nasce con le mosse del proprio
-template e non cambiano mai. È per questo che non vengono salvate — in caricamento il personaggio
+Attualmente le mosse di un personaggio sono **statiche**: ogni personaggio nasce con le mosse del proprio
+template, che non cambiano mai. È per questo che non vengono salvate — in caricamento il personaggio
 viene ricostruito dal template (mosse incluse) e su di esso si sovrappone solo lo stato dinamico
 (livello, esperienza, HP, statistiche). Le mosse "tornano da sole".
 
