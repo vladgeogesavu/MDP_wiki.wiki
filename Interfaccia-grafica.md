@@ -59,8 +59,8 @@ con il model). Le viste sono passive: vengono aggiornate dai controller dopo ogn
 
 L'interfaccia gestisce due tipi di interazione, con due meccanismi diversi e adatti a ciascuno:
 
-- **Input continuo (esplorazione)**: nell'overworld il movimento richiede di reagire a tasti tenuti
-  premuti. Si usa quindi un `AnimationTimer` che ad ogni frame consulta l'insieme dei tasti
+- **Input continuo (esplorazione)**: nell'overworld il movimento richiede di reagire in base ai tasti premuti.
+  Si usa quindi un `AnimationTimer` che ad ogni frame consulta l'insieme dei tasti
   attualmente premuti (popolato dai gestori `setOnKeyPressed`/`setOnKeyReleased`) e muove il party a
   cadenza regolare. Il salvataggio (tasto **K**) è invece gestito come azione discreta, fuori dal
   loop.
