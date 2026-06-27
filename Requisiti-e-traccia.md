@@ -16,7 +16,6 @@ funzionalità siano presenti nella prima release, ma che sia chiaro come integra
 | Persistenza dei dati | Salvataggio/caricamento su JSON (vedi [Dati e persistenza](Dati-e-persistenza)). |
 | Predisposizione a estensioni future | Separazione in livelli e programmazione verso interfacce (vedi [Estendibilità](Estendibilita)). |
 | README minimale + dichiarazione uso AI | Presente nel repository del codice. |
-| Wiki di documentazione | Questa Wiki. |
 | Dichiarazione dettagliata uso di AI | Pagina [Dichiarazione uso AI](Uso-AI). |
 
 ## Criteri di valutazione e relativa analisi
