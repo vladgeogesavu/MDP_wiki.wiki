@@ -61,8 +61,7 @@ non cambia.
 
 Il salvataggio è dietro l'interfaccia `GameRepository`; l'implementazione attuale (`JsonGameRepository`)
 usa un file JSON. Per una versione mobile o web basterebbe fornire un'altra implementazione
-(database locale, storage del dispositivo, server remoto) e iniettarla in `GameApplication`. Il
-resto del codice, che dipende solo dall'astrazione, non se ne accorge. Vedi
+(database locale, storage del dispositivo, server remoto) e iniettarla in `GameApplication`. Vedi
 [Dati e persistenza](Dati-e-persistenza).
 
 ## Cambiare tecnologia di interfaccia (desktop → mobile → web)
