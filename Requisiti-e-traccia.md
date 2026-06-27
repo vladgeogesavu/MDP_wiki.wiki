@@ -15,8 +15,8 @@ funzionalità siano presenti nella prima release, ma che sia chiaro come integra
 | Interfaccia grafica | UI in JavaFX (vedi [Interfaccia grafica](Interfaccia-grafica)). |
 | Persistenza dei dati | Salvataggio/caricamento su JSON (vedi [Dati e persistenza](Dati-e-persistenza)). |
 | Predisposizione a estensioni future | Separazione in livelli e programmazione verso interfacce (vedi [Estendibilità](Estendibilita)). |
-| README minimale + dichiarazione uso AI | Presente nel repository del codice. |
-| Dichiarazione dettagliata uso di AI | Pagina [Dichiarazione uso AI](Uso-AI). |
+| README | Presente nel repository del codice. |
+| Dichiarazione dettagliata uso di AI | vedi [Dichiarazione uso AI](Uso-AI). |
 
 ## Criteri di valutazione e relativa analisi
 La consegna indica i criteri di valutazione del progetto. La Wiki li affronta nelle pagine indicate:
