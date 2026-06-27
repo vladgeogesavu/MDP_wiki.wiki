@@ -68,4 +68,4 @@ Due soli comandi sono sufficienti per compilare ed eseguire il progetto:
 - [Estendibilità](Estendibilita)
 - [Problemi e soluzioni](Problemi-e-soluzioni)
 - [Strumenti e metodologie](Strumenti-e-metodologie)
-- [Dichiarazione sull'uso di strumenti di AI](Uso-AI)
+- [Uso AI](Uso-AI)
