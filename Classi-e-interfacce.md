@@ -1,19 +1,16 @@
 # Classi e interfacce
 
-Questa pagina elenca le classi e le interfacce sviluppate, raggruppate per package, con la
-responsabilità associata a ciascuna. Per la visione d'insieme dei livelli e del flusso di
-controllo si veda [Architettura e responsabilità](Architettura-e-responsabilita).
+Questa pagina elenca le classi e le interfacce sviluppate, raggruppate per package, ognuna con la
+propria responsabilità. Per la visione d'insieme dei layer e del flusso di
+controllo, fare riferimento a [Architettura e responsabilità](Architettura-e-responsabilita).
 
-## Interfacce e astrazioni (`interfaces`)
-
-Sono le astrazioni su cui si regge il disaccoppiamento del dominio: definiscono *cosa* fa qualcosa,
-lasciando alle implementazioni il *come*.
+## Interfacce (`interfaces`)
 
 | Interfaccia | Responsabilità |
 |---|---|
-| `IDamageable` | Qualcosa che ha punti vita e può subire danno: espone HP correnti, se è morto, e `takeDamage`. È il contratto minimo per essere bersaglio di un attacco. |
+| `IDamageable` | Qualcosa che ha punti vita e può subire danni: espone HP correnti, se è morto, e `takeDamage`. È il contratto minimo per essere bersaglio di un attacco. |
 | `IMove` | Una mossa utilizzabile in combattimento: ha un nome, sa eseguire il proprio attacco su un `IDamageable` date le statistiche di chi la lancia, e può portare con sé degli effetti. Estende `ITargetable`. |
-| `IEffect` | Un effetto applicabile a un personaggio (da una mossa o da un oggetto). Sa come incorporarsi nel bersaglio (`applyTo`) e descriversi (`describe`). |
+| `IEffect` | Un effetto applicabile a un personaggio (da una mossa o da un oggetto). Sa come incorporarsi nel bersaglio (`applyTo`) e sa descriversi (`describe`). |
 | `IEnemyAi` | Una strategia di scelta dell'azione per i personaggi controllati dal computer: dato l'attore e gli avversari vivi, restituisce l'azione da eseguire. |
 | `ITargetable` | Qualcosa che, in combattimento, ha una regola di bersaglio (alleati o avversari). Implementata sia dalle mosse sia dagli oggetti, così l'`Encounter` ne calcola i bersagli validi in modo uniforme. |
 
@@ -21,11 +18,11 @@ lasciando alle implementazioni il *come*.
 
 | Classe | Responsabilità |
 |---|---|
-| `Encounter` | Orchestratore di un incontro di combattimento: calcola i bersagli validi, valida e applica le azioni (mosse e oggetti), fa avanzare i turni, determina vittoria/sconfitta e assegna le ricompense. È il punto di accesso della UI alla logica di combattimento. |
+| `Encounter` | Orchestratore di un incontro di combattimento: determina i bersagli validi, valida e applica le azioni (mosse e oggetti), fa avanzare i turni, determina vittoria/sconfitta e assegna le ricompense. È il punto di accesso della UI alla logica di combattimento. |
 | `TurnQueue` | Ordina i combattenti per velocità e scandisce i turni round per round, ricalcolando l'ordine ad ogni round. Dice solo *chi agisce ora*, senza conoscere il concetto di squadra. |
 | `CombatCharacter` | Personaggio in combattimento: nome, HP correnti, statistiche base, mosse ed effetti di stato attivi. Gestisce danno, cura, applicazione e scadenza degli effetti. Implementa `IDamageable`. |
 | `PlayableCharacter` | Personaggio giocabile: aggiunge a `CombatCharacter` il livello, l'esperienza, la crescita per livello e la logica di passaggio di livello. Sa ripristinarsi da uno stato salvato. |
-| `EnemyCharacter` | Personaggio nemico: aggiunge una posizione sulla mappa e dichiara di essere controllato dall'IA. |
+| `EnemyCharacter` | Personaggio nemico: ha una posizione sulla mappa e dichiara di essere controllato dall'IA. |
 | `Party` | Il gruppo di personaggi giocabili: ne espone i membri, l'inventario condiviso e la posizione corrente; distribuisce l'esperienza e segnala se è stato interamente sconfitto. |
 | `Stats` | Insieme immutabile delle statistiche base di un personaggio (HP massimi, forza, difesa, intelligenza, velocità). |
 | `CombatStats` | Vista calcolata delle statistiche effettive in combattimento: somma alle statistiche base i contributi degli effetti di stato attivi. Non ha stato proprio, è ricreata ad ogni lettura. |
@@ -55,7 +52,7 @@ le sottoclassi scelgono solo su quale statistica scala il danno.
 | `StatusEffect` | Base astratta degli effetti di stato a durata: possiede l'unica logica di durata/scadenza; le sottoclassi scelgono il proprio comportamento ridefinendo solo l'hook che serve (`onTick` o `contributionTo`). |
 | `StatModifier` | Buff/debuff a durata: finché è attivo aggiunge un valore a una statistica. |
 | `DamageOverTime` | Effetto che infligge danno a ogni turno per una certa durata (es. sanguinamento). |
-| `HealEffect` | Effetto di cura istantaneo: ripristina HP nel momento in cui viene applicato e finisce lì (non è un effetto di stato a durata). |
+| `HealEffect` | Effetto di cura istantaneo: ripristina HP nel momento in cui viene applicato e poi termina (non è un effetto di stato a durata). |
 
 ## Dominio – mondo (`model.world`)
 
@@ -71,8 +68,8 @@ le sottoclassi scelgono solo su quale statistica scala il danno.
 
 | Classe | Responsabilità |
 |---|---|
-| `Item` | Oggetto consumabile: applica i propri effetti a un bersaglio quando usato, riusando il meccanismo degli `IEffect`. Implementa `ITargetable`. |
-| `Inventory` | Inventario del party: tiene gli oggetti con la rispettiva quantità, permette di aggiungerli, consumarli e contarli. |
+| `Item` | Oggetto consumabile: applica i propri effetti a un bersaglio quando usato, con il meccanismo degli `IEffect`. Implementa `ITargetable`. |
+| `Inventory` | Inventario del party: contiene gli oggetti con la rispettiva quantità, permette di aggiungerli, consumarli e contarli. |
 
 ## Intelligenza artificiale (`ai`)
 
@@ -87,7 +84,6 @@ le sottoclassi scelgono solo su quale statistica scala il danno.
 | `PlayableTemplate` | Enumerazione di archetipi di personaggio giocabile (statistiche, crescita, mosse); crea istanze di `PlayableCharacter`. |
 | `EnemyTemplate` | Enumerazione di archetipi di nemico; crea istanze di `EnemyCharacter` a una data posizione. |
 | `DemoLevelFactory` | Costruisce il livello demo completo: mappa, party, incontri posizionati, mercante e uscita. |
-| `DemoEncounterFactory` | Costruisce un incontro di combattimento isolato (utile per test/dimostrazione). |
 
 ## Persistenza (`persistence`)
 
