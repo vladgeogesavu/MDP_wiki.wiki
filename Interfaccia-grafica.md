@@ -27,8 +27,8 @@ con il model). Le viste sono passive: vengono aggiornate dai controller dopo ogn
 
 ### Esplorazione
 
-- **`OverworldView`** estende un `Canvas` JavaFX e disegna il livello: il terreno (pavimento/muri) e
-  le entità (party, incontri, mercante, uscita) come marcatori colorati. Espone un metodo `render()`
+- **`OverworldView`** estende un `Canvas` JavaFX e disegna il livello, con il terreno (pavimento/muri) e
+  le entità (party, incontri, mercante, uscita) rappresentate da marcatori colorati. Espone un metodo `render()`
   che ridisegna l'intera scena.
 - **`OverworldController`** gestisce il movimento. Usa un `AnimationTimer` (game loop) che, a
   intervalli regolari, legge i tasti premuti e muove il party nella direzione richiesta, ridisegnando
