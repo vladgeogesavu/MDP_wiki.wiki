@@ -6,7 +6,7 @@ applicati i cinque principi SOLID. L'obiettivo non è citare i principi in astra
 
 ## S — Single Responsibility Principle
 
-Ogni classe ha una sola ragione per cambiare. Alcuni esempi:
+Ogni classe ha una sola responsabilità. Alcuni esempi:
 
 - **`TurnQueue`** si occupa solo dell'ordine dei turni (ordina per velocità, scandisce i round).
   Non conosce il concetto di squadra né la condizione di fine combattimento: quella vive in
