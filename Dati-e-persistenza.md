@@ -84,25 +84,6 @@ personaggio ricostruito e lo stato dinamico salvato. Per questo nel JSON non com
 "tipo": ripristinare livello, esperienza, HP e statistiche è sufficiente, perché mosse e crescita
 sono già quelle del personaggio creato dalla factory.
 
-## Flusso di salvataggio e caricamento
-
-**Salvataggio** (durante l'esplorazione, tasto **K**):
-
-```
-Level  ──GameStateMapper.toState──▶  GameState  ──GameRepository.save──▶  savegame.json
-```
-
-**Caricamento** (all'avvio, in `GameApplication`):
-
-```
-DemoLevelFactory ▶ Level (statico)
-savegame.json ──GameRepository.load──▶ GameState ──GameStateMapper.apply──▶ Level (con stato dinamico ripristinato)
-```
-
-All'avvio l'applicazione costruisce sempre il livello dalla factory; se esiste un salvataggio, lo
-stato viene caricato e applicato sopra, riportando la partita esattamente al punto in cui era stata
-salvata.
-
 ## Esempio di file salvato
 
 Il formato è un JSON leggibile, con i soli dati dinamici:
