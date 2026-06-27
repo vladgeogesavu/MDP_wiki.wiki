@@ -16,8 +16,8 @@ Esplorazione (overworld)  →  Incontro  →  Combattimento a turni  →  Ricomp
                                   →  Uscita dal livello (endgame)
 ```
 
-Durante l'esplorazione il party si muove sulla mappa; entrando in una casella con un incontro
-inizia un combattimento a turni. Vinto il combattimento il party riceve esperienza (con eventuale
+Durante l'esplorazione il party si muove sulla mappa: entrando in una casella con un incontro,
+si avvia un combattimento a turni. In caso di vittoria, il party riceve esperienza (con eventuale
 passaggio di livello) e torna a esplorare. Un mercante permette di acquistare oggetti consumabili;
 una casella di uscita conclude il livello.
 
