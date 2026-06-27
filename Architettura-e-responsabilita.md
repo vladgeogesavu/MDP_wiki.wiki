@@ -7,9 +7,9 @@ Il dettaglio classe per classe è nella pagina [Classi e interfacce](Classi-e-in
 ## Principio guida: dominio indipendente dall'interfaccia
 
 La scelta architetturale di fondo è la **separazione netta tra la logica di gioco (model) e
-l'interfaccia grafica (ui)**. Le classi del model non importano nulla di JavaFX: rappresentano
-le regole del gioco (combattimento, statistiche, effetti, mappa) in puro Java. L'interfaccia
-grafica osserva e comanda il model, ma il model non conosce l'interfaccia.
+l'interfaccia grafica (ui)**. Le classi del model rappresentano le regole del gioco (combattimento, 
+statistiche, effetti, mappa) in puro Java e non hanno alcuna dipendenza verso controller e view. 
+L'interfaccia grafica osserva e comanda il model, ma il model non conosce l'interfaccia.
 
 Questa separazione è il motivo per cui il progetto è predisposto alle future estensioni richieste
 dalla consegna (uso su desktop, mobile, web): per cambiare tecnologia di presentazione si
